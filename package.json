@@ -1,0 +1,21 @@
+{
+  "name": "dokploy-project-access",
+  "version": "0.1.0",
+  "description": "Gives Dokploy members with access to a project access to everything inside it, including services created later.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "once": "node src/main.ts --once",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2"
+  }
+}

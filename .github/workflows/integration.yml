@@ -1,0 +1,38 @@
+name: Integration
+
+on:
+  workflow_call:
+    inputs:
+      versions:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      versions:
+        description: Dokploy versions, as a JSON list
+        default: '["v0.29.0", "latest"]'
+  schedule:
+    - cron: "0 9 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  dokploy:
+    name: Dokploy ${{ matrix.version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ${{ fromJSON(inputs.versions || '["latest"]') }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Start Dokploy
+        env:
+          VERSION: ${{ matrix.version }}
+        run: sudo bash test/integration/setup.sh "$VERSION"
+      - name: Run the sync against it
+        run: node test/integration/check.ts

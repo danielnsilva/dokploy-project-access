@@ -1,0 +1,22 @@
+services:
+  project-access:
+    image: ghcr.io/danielnsilva/dokploy-project-access:0.1.0
+    restart: unless-stopped
+    environment:
+      DOKPLOY_URL: ${DOKPLOY_URL:-http://dokploy:3000}
+      DOKPLOY_API_KEYS: ${DOKPLOY_API_KEYS:?set DOKPLOY_API_KEYS}
+      SYNC_INTERVAL_SECONDS: ${SYNC_INTERVAL_SECONDS:-300}
+      DRY_RUN: ${DRY_RUN:-true}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [dokploy-network]
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  dokploy-network:
+    external: true

@@ -24,7 +24,6 @@ creates inside it then becomes visible to the whole team within minutes.
 - **Nothing else is touched.** The `can*` permissions, git providers and servers
   are sent back exactly as read. If any of them cannot be read, that member is
   skipped and the problem is logged. Nothing is guessed.
-- **Every write is checked** by reading the member again.
 - **One failure does not stop the rest.** An organization or member that fails
   is logged and the others go on.
 
@@ -91,17 +90,16 @@ dependencies to install:
 node --env-file=.env src/main.ts --once
 ```
 
-For development, `npm ci` installs the tools, `npm test` runs the tests against
-an in-memory fake of the Dokploy API, and `npm run typecheck` checks the types.
-The tests in `test/integration` install a real Dokploy and run the sync against
-it. GitHub Actions runs them before every release, against v0.29.0 and the
-latest Dokploy, and every week against the latest Dokploy.
+## Development
 
-## When Dokploy ships project-level access
+```sh
+npm ci
+npm test
+npm run typecheck
+```
 
-If Dokploy starts granting a project's services along with the project, stop
-this service. Members it updated hold the project and all of its services,
-which is what a project-level grant means.
+`npm test` runs against an in-memory fake of the Dokploy API. The tests in
+`test/integration` install a real Dokploy and run the sync against it.
 
 ## License
 

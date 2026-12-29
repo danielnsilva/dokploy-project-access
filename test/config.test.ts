@@ -16,6 +16,10 @@ describe("parseApiKeys", () => {
   test("commas also separate", () => {
     assert.deepEqual(parseApiKeys("key-a, key-b,key-c"), ["key-a", "key-b", "key-c"]);
   });
+
+  test("any line ending separates, so no key keeps a \\r that fetch would print in its error", () => {
+    assert.deepEqual(parseApiKeys("key-a\rkey-b\r\nkey-c"), ["key-a", "key-b", "key-c"]);
+  });
 });
 
 describe("normalizeApiBase", () => {

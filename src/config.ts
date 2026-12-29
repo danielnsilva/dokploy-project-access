@@ -13,7 +13,7 @@ const MIN_INTERVAL_SECONDS = 30;
 
 export function parseApiKeys(raw: string): string[] {
   const keys = raw
-    .split(/[\n,]/)
+    .split(/[\r\n,]/)
     .map((line) => line.trim())
     .filter((line) => line !== "");
   return [...new Set(keys)];

@@ -1,6 +1,6 @@
 services:
   project-access:
-    image: ghcr.io/danielnsilva/dokploy-project-access:0.1.0
+    image: ghcr.io/danielnsilva/dokploy-project-access:0.1.1
     restart: unless-stopped
     environment:
       DOKPLOY_URL: ${DOKPLOY_URL:-http://dokploy:3000}
